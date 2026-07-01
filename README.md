@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Voice Canvas
 
-## Getting Started
+A voice agent that listens, thinks, and speaks back. Built with Next.js, OpenAI, and ElevenLabs.
 
-First, run the development server:
+## What it does
+
+Speak or type a message — the app transcribes your voice, sends it to GPT-4o, and plays the response back using a custom ElevenLabs voice. The interface reflects each stage of that pipeline in real time: listening, transcribing, thinking, speaking.
+
+## Stack
+
+- **Next.js 16** (App Router) — framework and API route proxying
+- **OpenAI GPT-4o** — chat completions
+- **ElevenLabs** — text-to-speech with a custom voice
+- **Web Speech API** — browser-native microphone transcription
+- **Tailwind CSS** — styling
+- **TanStack Query** — mutation state
+- **Vitest + React Testing Library** — unit tests
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in your keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+OPENAI_API_KEY=
+ELEVENLABS_API_KEY=
+ELEVENLABS_VOICE_ID=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+API keys are never exposed to the client — all third-party calls go through Next.js route handlers.
 
-## Learn More
+## Development
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev          # start dev server
+npm run test         # watch mode
+npm run test:run     # single run
+npm run format       # Prettier
+npm run build        # production build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/
+    api/chat/        # OpenAI proxy
+    api/speak/       # ElevenLabs proxy
+  components/
+    atoms/           # Avatar, Badge, IconButton
+    molecules/       # Waveform, VoiceButton, StatusIndicator, AudioPlayer, Composer, MessageBubble, EmptyState
+    organisms/       # VoiceAgent, VoiceStage, TopBar, AIResponseCard
+  hooks/
+    useVoiceMachine  # five-state voice orchestration (idle → listening → transcribing → thinking → speaking)
+  styles/            # Voice Canvas design tokens (colors, typography, spacing, motion)
+```
