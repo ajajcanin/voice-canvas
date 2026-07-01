@@ -1,0 +1,6 @@
+<svg width="220" height="40" viewBox="0 0 220 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Voice Canvas">
+  <circle cx="20" cy="20" r="4.6" fill="#3E63DD"></circle>
+  <circle cx="20" cy="20" r="10.5" stroke="#3E63DD" stroke-width="2" opacity="0.55"></circle>
+  <circle cx="20" cy="20" r="16.5" stroke="#3E63DD" stroke-width="2" opacity="0.22"></circle>
+  <text x="48" y="27" font-family="Geist, -apple-system, system-ui, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.4" fill="#0B0C0E">Voice Canvas</text>
+</svg>

@@ -1,0 +1,7 @@
+/* Voice Canvas — Design System entry point (tokens only; components inject their own scoped CSS). */
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/radius.css';
+@import './tokens/shadows.css';
+@import './tokens/motion.css';

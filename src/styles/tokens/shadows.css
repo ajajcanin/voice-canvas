@@ -1,0 +1,30 @@
+/* Voice Canvas — Elevation
+ *
+ * Shadows are soft, low-spread and layered (a tight contact shadow + a
+ * diffuse ambient one). They suggest calm depth, never drama. Dark mode
+ * leans on borders and faint glows rather than heavy shadow.
+ */
+
+:root {
+  --shadow-xs: 0 1px 2px rgba(11, 12, 14, 0.04);
+  --shadow-sm: 0 1px 3px rgba(11, 12, 14, 0.06), 0 1px 2px rgba(11, 12, 14, 0.04);
+  --shadow-md: 0 4px 12px rgba(11, 12, 14, 0.07), 0 2px 4px rgba(11, 12, 14, 0.04);
+  --shadow-lg: 0 12px 32px rgba(11, 12, 14, 0.1), 0 4px 8px rgba(11, 12, 14, 0.05);
+  --shadow-xl: 0 24px 56px rgba(11, 12, 14, 0.14), 0 8px 16px rgba(11, 12, 14, 0.06);
+
+  --shadow-focus: 0 0 0 3px var(--accent-ring);
+
+  /* Voice-active glow — the only "colorful" elevation, used sparingly */
+  --glow-accent: 0 0 0 1px var(--accent-soft), 0 8px 40px rgba(62, 99, 221, 0.22);
+}
+
+[data-theme='dark'],
+.theme-dark {
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55), 0 4px 8px rgba(0, 0, 0, 0.35);
+  --shadow-xl: 0 28px 64px rgba(0, 0, 0, 0.62), 0 8px 16px rgba(0, 0, 0, 0.4);
+
+  --glow-accent: 0 0 0 1px var(--accent-soft), 0 8px 48px rgba(110, 139, 255, 0.35);
+}

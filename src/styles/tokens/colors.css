@@ -1,0 +1,109 @@
+/* Voice Canvas — Color System
+ *
+ * Foundation: a neutral ink-and-paper ramp (cool gray, near-monochrome).
+ * One restrained accent — a calm cobalt — is the single "voice signal"
+ * color. It appears almost nowhere except active voice states, primary
+ * actions, and focus. No multi-stop gradients, no decorative color.
+ *
+ * The system is dark-first: dark is the hero environment for the voice
+ * experience. Light is fully supported via :root defaults; dark overrides
+ * live under [data-theme="dark"] / .theme-dark.
+ */
+
+:root {
+  /* ---- Neutral ramp (cool gray) ---- */
+  --gray-0: #ffffff;
+  --gray-25: #fcfcfd;
+  --gray-50: #f8f9fa;
+  --gray-100: #f1f2f4;
+  --gray-150: #e9ebee;
+  --gray-200: #e1e4e8;
+  --gray-300: #cdd1d8;
+  --gray-400: #a4aab4;
+  --gray-500: #767c87;
+  --gray-600: #565c66;
+  --gray-700: #3b4047;
+  --gray-800: #25282d;
+  --gray-850: #1a1c20;
+  --gray-900: #131519;
+  --gray-950: #0b0c0e;
+
+  /* ---- Accent: cobalt "voice signal" ---- */
+  --cobalt-300: #9db0ff;
+  --cobalt-400: #6e8bff;
+  --cobalt-500: #3e63dd;
+  --cobalt-600: #3354c9;
+  --cobalt-700: #2a45a6;
+
+  /* ---- Semantic raw ---- */
+  --green-500: #1f9d57;
+  --green-400: #3dd68c;
+  --red-500: #e5484d;
+  --red-400: #ff6166;
+  --amber-500: #d98a0b;
+  --amber-400: #f0b23a;
+
+  /* ============ Semantic aliases (LIGHT) ============ */
+  --bg: var(--gray-25); /* app canvas */
+  --surface: #ffffff; /* cards, panels */
+  --surface-elevated: #ffffff; /* popovers, dialogs (pair w/ shadow) */
+  --surface-sunken: var(--gray-50); /* wells, inset fields */
+
+  --text-primary: var(--gray-950);
+  --text-secondary: var(--gray-500);
+  --text-tertiary: var(--gray-400);
+  --text-inverse: #ffffff;
+  --text-on-accent: #ffffff;
+
+  --border: var(--gray-200);
+  --border-strong: var(--gray-300);
+  --border-subtle: var(--gray-150);
+
+  --accent: var(--cobalt-500);
+  --accent-hover: var(--cobalt-600);
+  --accent-soft: rgba(62, 99, 221, 0.1); /* tinted fills */
+  --accent-ring: rgba(62, 99, 221, 0.18); /* focus ring */
+
+  --success: var(--green-500);
+  --error: var(--red-500);
+  --warning: var(--amber-500);
+  --success-soft: rgba(31, 157, 87, 0.12);
+  --error-soft: rgba(229, 72, 77, 0.12);
+  --warning-soft: rgba(217, 138, 11, 0.12);
+
+  /* Overlay scrim behind dialogs */
+  --scrim: rgba(11, 12, 14, 0.4);
+}
+
+/* ===================== DARK ===================== */
+[data-theme='dark'],
+.theme-dark {
+  --bg: #0b0c0e;
+  --surface: #131519;
+  --surface-elevated: #1a1c20;
+  --surface-sunken: #08090b;
+
+  --text-primary: #f5f6f7;
+  --text-secondary: #9ba1ab;
+  --text-tertiary: #6b7280;
+  --text-inverse: #0b0c0e;
+  --text-on-accent: #ffffff;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --accent: var(--cobalt-400);
+  --accent-hover: var(--cobalt-300);
+  --accent-soft: rgba(110, 139, 255, 0.14);
+  --accent-ring: rgba(110, 139, 255, 0.3);
+
+  --success: var(--green-400);
+  --error: var(--red-400);
+  --warning: var(--amber-400);
+  --success-soft: rgba(61, 214, 140, 0.14);
+  --error-soft: rgba(255, 97, 102, 0.14);
+  --warning-soft: rgba(240, 178, 58, 0.14);
+
+  --scrim: rgba(0, 0, 0, 0.6);
+}

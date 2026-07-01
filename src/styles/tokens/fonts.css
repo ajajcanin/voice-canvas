@@ -1,0 +1,10 @@
+/* Voice Canvas — Webfonts
+ *
+ * Geist + Geist Mono are loaded from Google Fonts. ElevenLabs' production
+ * typeface is proprietary; Geist is the closest premium neutral grotesque
+ * and is the documented substitute (see readme.md → VISUAL FOUNDATIONS).
+ *
+ * Consumers that need offline binaries should self-host Geist and replace
+ * this @import with local @font-face rules.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
